@@ -1,7 +1,7 @@
 services:
 
   app:
-    image: phlak/directorylister.com:${IMAGE_VERSION:-latest}
+    image: directorylister/directorylister.com:${IMAGE_VERSION:-latest}
     env_file: environment.d/directorylister.com.env
     environment:
       CACHE_DRIVER: valkey
