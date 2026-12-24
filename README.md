@@ -10,7 +10,7 @@ Installation
 
   1. Clone the repository
 
-         git clone https://github.com/PHLAK/directorylister.com-compose.git
+         git clone https://github.com/directorylister/directorylister.com-compose.git
 
   2. Initialize the configuration files
 
