@@ -8,12 +8,14 @@ services:
       REDIS_HOST: cache
       REDIS_PORT: 6379
     ports:
-      - ${APP_PORT:-6775}:80
+      - ${APP_PORT:-6876}:80
     volumes:
       - ${FILE_CACHE_VOLUME:-file-cache}:/var/www/html/cache/app
       - ${CUSTOMIZATIONS_FILE:-/dev/null}:/var/www/html/customizations.html:ro
       - /etc/localtime:/etc/localtime:ro
     depends_on: [cache]
+    labels:
+      com.centurylinklabs.watchtower.scope: ${COMPOSE_PROJECT_NAME}
     restart: unless-stopped
 
   cache:
@@ -21,6 +23,8 @@ services:
     volumes:
       - ${CACHE_VOLUME:-valkey-data}:/data
       - /etc/localtime:/etc/localtime:ro
+    labels:
+      com.centurylinklabs.watchtower.scope: ${COMPOSE_PROJECT_NAME}
     restart: unless-stopped
 
   watchtower:
